@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facilicea — IUT Medical Center Check-In</title>
+  <meta name="description" content="Check in at IUT Medical Center reception by scanning your QR or NFC ID card, or verify using your IUT email." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalClinic",
+      "name": "IUT Medical Center — Facilicea",
+      "medicalSpecialty": "PrimaryCare",
+      "telephone": "+88 01844 056056",
+      "url": "./",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Board Bazar",
+        "addressLocality": "Gazipur",
+        "postalCode": "1704",
+        "addressCountry": "BD"
+      }
+    }
+  </script>
+  <script type="module" src="/src/pages/homeMain.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to check-in options</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./" aria-current="page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+        </span>
+        <span>Facilicea · IUT Medical</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Main Navigation">
+        <a class="nav-link" href="./entrance/">Scan ID</a>
+        <a class="nav-link" href="./forgot-id/">Forgot ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="panel focus-shell" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="panel-title">IUT Medical Center Check-In</h1>
+      <p class="panel-lead">
+        Scan your university ID card at reception, or sign in with your IUT email if you forgot your card.
+      </p>
+
+      <div class="stack-actions">
+        <a class="btn btn-primary btn-block" href="./entrance/">
+          <svg width="18" height="18" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg>
+          Scan ID Card (QR / NFC)
+        </a>
+        <a class="btn btn-secondary btn-block" href="./forgot-id/">
+          Forgot ID? Use IUT Email
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>IUT Medical Center — Facilicea</span>
+      <span>Emergency: <strong class="mono">+88 01844 056056</strong></span>
+    </div>
+  </footer>
+</body>
+</html>
