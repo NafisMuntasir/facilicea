@@ -1,0 +1,33 @@
+{
+  "name": "facilicea-v2",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "description": "Facilicea Campus Medical Center — Sprint 1 Frontend Prototype (Role-Auto Staff Auth + QR/NFC Entrance Check-In & Forgot-ID)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "dev:lan": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "preview:lan": "vite preview --host 0.0.0.0 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/plus-jakarta-sans": "^5.2.0",
+    "jsqr": "^1.4.0",
+    "lucide": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.0",
+    "typescript": "^7.0.0",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  }
+}

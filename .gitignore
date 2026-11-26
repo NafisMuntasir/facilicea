@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build outputs
+dist/
+out/
+coverage/
+.vite/
+
+# Environment & secrets (NEVER commit env files)
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.log
+*.local
+.vscode/
+!.vscode/extensions.json

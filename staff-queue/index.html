@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Queue Board — Facilicea</title>
+  <meta name="description" content="Unassigned patient waiting tokens queue board for Facilicea doctors and clinic staff." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script type="module" src="/src/pages/staffQueueMain.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to queue board</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-link brand-static">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+        </span>
+        <span>Facilicea · Medical Staff</span>
+      </div>
+
+      <nav class="header-nav" aria-label="Staff Navigation">
+        <a class="nav-link" href="../staff-login/">Staff Portal</a>
+        <a class="nav-link" href="../staff-queue/" aria-current="page">Queue Board</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <div id="staff-queue-status-box" class="focus-shell"></div>
+
+    <section id="staff-queue-auth-required" class="panel focus-shell hidden" aria-labelledby="sq-auth-heading">
+      <h1 id="sq-auth-heading" class="panel-title">Staff Sign-In Required</h1>
+      <p class="panel-lead">Sign in through the Medical Staff Portal to view and accept unassigned waiting tokens.</p>
+      <a class="btn btn-primary btn-block" href="../staff-login/">Go to Staff Login</a>
+    </section>
+
+    <section id="staff-queue-workspace" class="wide-result-shell hidden" aria-labelledby="sq-heading">
+      <div class="panel mb-4">
+        <div class="flex-between">
+          <div>
+            <span id="sq-role-chip" class="chip is-accent"></span>
+            <h1 id="sq-heading" class="panel-title mt-2" tabindex="-1">Unassigned Waiting Tokens</h1>
+            <p id="sq-staff-subtitle" class="panel-lead mb-0"></p>
+          </div>
+          <div class="stack-actions">
+            <button id="btn-sq-refresh" type="button" class="btn btn-secondary">Refresh Queue</button>
+            <button id="btn-sq-signout" type="button" class="btn btn-secondary">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="staff-queue-list"></div>
+
+      <div class="panel mt-4 mb-4">
+        <h2 class="section-heading mb-1">My Accepted &amp; Completed History</h2>
+        <p class="panel-lead mb-0">Tokens you have accepted or completed during your shifts.</p>
+      </div>
+
+      <div id="staff-history-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Facilicea Medical Staff Portal</span>
+      <span>Shared terminal auto-locks after 15m inactivity</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reception ID Scanner — Facilicea</title>
+  <meta name="description" content="Scan your Student or Faculty ID card via NFC tablet, camera QR, or USB scanner at IUT Medical reception." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script type="module" src="/src/pages/entranceMain.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to ID scanner</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+        </span>
+        <span>Facilicea · IUT Medical</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Main Navigation">
+        <a class="nav-link" href="../entrance/" aria-current="page">Scan ID</a>
+        <a class="nav-link" href="../forgot-id/">Forgot ID</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <div id="scan-status-box" class="focus-shell"></div>
+
+    <section id="scanner-card" class="panel focus-shell" aria-labelledby="scanner-heading">
+      <h1 id="scanner-heading" class="panel-title">ID Card Check-In</h1>
+      <p class="panel-lead">Scan your Student or Faculty ID card using NFC or QR.</p>
+
+      <div class="tab-bar" role="tablist" aria-label="ID Scan Method">
+        <button id="tab-nfc" type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-nfc" tabindex="0">
+          <svg width="17" height="17" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg>
+          NFC Tap
+        </button>
+        <button id="tab-qr" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-qr" tabindex="-1">
+          <svg width="17" height="17" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Camera QR
+        </button>
+        <button id="tab-wedge" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-wedge" tabindex="-1">
+          <svg width="17" height="17" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg>
+          USB Scanner
+        </button>
+      </div>
+
+      <!-- Panel 1: NFC -->
+      <div id="panel-nfc" role="tabpanel" aria-labelledby="tab-nfc">
+        <div class="panel-inset">
+          <p class="panel-lead mb-3">Hold your IUT ID card against the NFC reader.</p>
+          <button id="btn-start-nfc" type="button" class="btn btn-primary btn-block">Tap ID Card (NFC)</button>
+        </div>
+      </div>
+
+      <!-- Panel 2: Camera QR -->
+      <div id="panel-qr" class="hidden" role="tabpanel" aria-labelledby="tab-qr">
+        <div class="scanner-box">
+          <video id="qr-video" class="scanner-video" autoplay muted playsinline aria-label="QR Code Camera Preview"></video>
+          <div class="scanner-reticle" aria-hidden="true"></div>
+        </div>
+        <div class="equal-grid">
+          <button id="btn-start-qr" type="button" class="btn btn-primary">Start Camera</button>
+          <button id="btn-stop-qr" type="button" class="btn btn-secondary" disabled>Stop Camera</button>
+        </div>
+      </div>
+
+      <!-- Panel 3: USB Scanner Wedge (Signed QR/NFC Hardware Only) -->
+      <div id="panel-wedge" class="hidden" role="tabpanel" aria-labelledby="tab-wedge">
+        <form id="wedge-form" class="panel-inset" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="wedge-input">USB Scanner Input</label>
+            <input
+              id="wedge-input"
+              type="text"
+              class="text-input mono"
+              maxlength="160"
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+              placeholder="Scan QR/NFC card here"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Continue</button>
+        </form>
+      </div>
+
+      <hr class="divider-line" />
+
+      <a class="btn btn-secondary btn-block" href="../forgot-id/">Forgot ID? Sign in with IUT Email</a>
+    </section>
+
+    <!-- Shown only after successful ID verification -->
+    <section id="intake-result-panel" class="panel wide-result-shell hidden" aria-label="Verified Patient Profile"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>IUT Medical Center — Facilicea</span>
+      <span>Emergency: <strong class="mono">+88 01844 056056</strong></span>
+    </div>
+  </footer>
+</body>
+</html>
